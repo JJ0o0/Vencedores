@@ -14,7 +14,10 @@ public class TimesController : AppController
     {
         var consulta = Db.Times.AsNoTracking().AsQueryable();
         if (!string.IsNullOrWhiteSpace(busca))
-            consulta = consulta.Where(t => t.Nome.Contains(busca) || (t.Cidade != null && t.Cidade.Contains(busca)));
+        {
+            var termo = busca.ToLower();
+            consulta = consulta.Where(t => t.Nome.ToLower().Contains(termo) || (t.Cidade != null && t.Cidade.ToLower().Contains(termo)));
+        }
         ViewBag.Busca = busca;
         return View(await consulta.OrderBy(t => t.Nome).ToListAsync());
     }

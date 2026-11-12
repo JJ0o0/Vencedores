@@ -30,10 +30,6 @@ public partial class VencedoresDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder
-            .UseCollation("utf8mb4_unicode_ci")
-            .HasCharSet("utf8mb4");
-
         modelBuilder.Entity<ClassificacaoLiga>(entity =>
         {
             entity
@@ -47,13 +43,11 @@ public partial class VencedoresDbContext : DbContext
                 .HasPrecision(23)
                 .HasColumnName("empates");
             entity.Property(e => e.IdLiga)
-                .HasColumnType("int(11)")
                 .HasColumnName("id_liga");
             entity.Property(e => e.IdTime)
-                .HasColumnType("int(11)")
                 .HasColumnName("id_time");
             entity.Property(e => e.Jogos)
-                .HasColumnType("bigint(21)")
+
                 .HasColumnName("jogos");
             entity.Property(e => e.Pontos)
                 .HasPrecision(23)
@@ -84,10 +78,10 @@ public partial class VencedoresDbContext : DbContext
             entity.HasIndex(e => e.IdTime, "fk_jogadores_time");
 
             entity.Property(e => e.IdJogador)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_jogador");
             entity.Property(e => e.IdTime)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_time");
             entity.Property(e => e.Nome)
                 .HasMaxLength(100)
@@ -108,10 +102,10 @@ public partial class VencedoresDbContext : DbContext
             entity.HasIndex(e => e.IdTorneio, "id_torneio").IsUnique();
 
             entity.Property(e => e.IdLiga)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_liga");
             entity.Property(e => e.IdTorneio)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_torneio");
             entity.Property(e => e.Nome)
                 .HasMaxLength(100)
@@ -125,7 +119,6 @@ public partial class VencedoresDbContext : DbContext
         modelBuilder.Entity<LigaTime>(entity =>
         {
             entity.HasKey(e => new { e.IdLiga, e.IdTime })
-                .HasName("PRIMARY")
                 .HasAnnotation("MySql:IndexPrefixLength", new[] { 0, 0 });
 
             entity.ToTable("liga_time");
@@ -133,10 +126,10 @@ public partial class VencedoresDbContext : DbContext
             entity.HasIndex(e => e.IdTime, "fk_liga_time_time");
 
             entity.Property(e => e.IdLiga)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_liga");
             entity.Property(e => e.IdTime)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_time");
 
             entity.HasOne(d => d.IdLigaNavigation).WithMany(p => p.LigaTimes)
@@ -162,32 +155,32 @@ public partial class VencedoresDbContext : DbContext
             entity.HasIndex(e => new { e.IdLiga, e.IdTimeVisitante }, "fk_partidas_visitante_inscrito");
 
             entity.Property(e => e.IdPartida)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_partida");
             entity.Property(e => e.DataPartida)
-                .HasColumnType("datetime")
+                .HasColumnType("timestamp without time zone")
                 .HasColumnName("data_partida");
             entity.Property(e => e.IdLiga)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_liga");
             entity.Property(e => e.IdSede)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_sede");
             entity.Property(e => e.IdTimeMandante)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_time_mandante");
             entity.Property(e => e.IdTimeVisitante)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_time_visitante");
             entity.Property(e => e.PontosMandante)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("pontos_mandante");
             entity.Property(e => e.PontosVisitante)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("pontos_visitante");
             entity.Property(e => e.Status)
                 .HasDefaultValueSql("'AGENDADA'")
-                .HasColumnType("enum('AGENDADA','EM_ANDAMENTO','FINALIZADA','CANCELADA')")
+
                 .HasColumnName("status");
 
             entity.HasOne(d => d.IdLigaNavigation).WithMany(p => p.Partida)
@@ -218,10 +211,10 @@ public partial class VencedoresDbContext : DbContext
             entity.ToTable("sedes");
 
             entity.Property(e => e.IdSede)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_sede");
             entity.Property(e => e.Capacidade)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("capacidade");
             entity.Property(e => e.Endereco)
                 .HasMaxLength(255)
@@ -238,7 +231,7 @@ public partial class VencedoresDbContext : DbContext
             entity.ToTable("times");
 
             entity.Property(e => e.IdTime)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_time");
             entity.Property(e => e.Cidade)
                 .HasMaxLength(100)
@@ -258,7 +251,7 @@ public partial class VencedoresDbContext : DbContext
             entity.ToTable("torneios");
 
             entity.Property(e => e.IdTorneio)
-                .HasColumnType("int(11)")
+
                 .HasColumnName("id_torneio");
             entity.Property(e => e.DataFinal).HasColumnName("data_final");
             entity.Property(e => e.DataInicio).HasColumnName("data_inicio");
@@ -270,7 +263,7 @@ public partial class VencedoresDbContext : DbContext
                 .HasColumnName("nome");
             entity.Property(e => e.Status)
                 .HasDefaultValueSql("'PLANEJADO'")
-                .HasColumnType("enum('PLANEJADO','EM_ANDAMENTO','FINALIZADO')")
+
                 .HasColumnName("status");
         });
 

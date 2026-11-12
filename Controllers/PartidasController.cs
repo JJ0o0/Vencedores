@@ -186,7 +186,7 @@ public class PartidasController : AppController
             Sucesso("Resultado registrado. A classificação foi atualizada.");
             return RedirectToAction(nameof(Details), new { id });
         }
-        catch (Exception ex) when (ex is DbUpdateException || ex is InvalidOperationException || ex is MySqlConnector.MySqlException)
+        catch (Exception ex) when (ex is DbUpdateException || ex is InvalidOperationException || ex is System.Data.Common.DbException)
         {
             Falha("O resultado não pôde ser registrado. Verifique se a partida não foi cancelada.");
             return RedirectToAction(nameof(Details), new { id });
@@ -218,7 +218,7 @@ public class PartidasController : AppController
             await Db.Database.ExecuteSqlInterpolatedAsync($"CALL cancelar_partida({id})");
             Sucesso("Partida cancelada. O resultado não conta na classificação.");
         }
-        catch (Exception ex) when (ex is DbUpdateException || ex is InvalidOperationException || ex is MySqlConnector.MySqlException)
+        catch (Exception ex) when (ex is DbUpdateException || ex is InvalidOperationException || ex is System.Data.Common.DbException)
         {
             Falha("Não foi possível cancelar a partida.");
         }
